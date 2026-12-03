@@ -8,15 +8,16 @@ cask "worklog" do
   homepage "https://github.com/tnTano/worklog"
 
   auto_updates true
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Worklog/Worklog.app"
 
   # App senza firma Apple: tolgo la quarantena cosi' si apre senza "tasto destro -> Apri".
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Worklog.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Worklog.app"], must_succeed: false
   end
 
   uninstall quit: "app.worklog.menubar"
+
   zap trash: "~/Library/Application Support/Worklog"
 end
