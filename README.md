@@ -7,6 +7,7 @@ Mac menu-bar app that asks every 15 minutes what you're working on and gets your
 
 ```bash
 brew tap tntano/worklog https://github.com/tnTano/worklog
+brew trust tntano/worklog
 brew install --cask worklog
 ```
 
@@ -20,6 +21,7 @@ Uninstall: `brew uninstall --cask worklog` (add `--zap` to also delete your log 
 
 ```bash
 brew tap tntano/worklog https://github.com/tnTano/worklog
+brew trust tntano/worklog
 brew install --cask worklog
 ```
 
