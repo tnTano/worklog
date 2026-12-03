@@ -1,0 +1,22 @@
+cask "worklog" do
+  version "1.1.1"
+  sha256 "55eb88c3f62857d7885a11530daad0c5a469939953657543a81fd541d2d56c14"
+
+  url "https://d3vgf09cpna3fr.cloudfront.net/worklog/Worklog-#{version}.zip"
+  name "Worklog"
+  desc "Promemoria ogni 15 minuti per registrare il lavoro su Jira/Tempo"
+  homepage "https://github.com/tnTano/worklog"
+
+  auto_updates true
+  depends_on macos: ">= :sonoma"
+
+  app "Worklog/Worklog.app"
+
+  # App senza firma Apple: tolgo la quarantena cosi' si apre senza "tasto destro -> Apri".
+  postflight do
+    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Worklog.app"]
+  end
+
+  uninstall quit: "app.worklog.menubar"
+  zap trash: "~/Library/Application Support/Worklog"
+end
