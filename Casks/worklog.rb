@@ -1,6 +1,6 @@
 cask "worklog" do
-  version "1.1.6"
-  sha256 "bb4a2ec34e0dbf44c48652dc445faf61ba3bee51d59f50c811e079cf3f389124"
+  version "1.1.7"
+  sha256 "121508a3a0c8c5842648e1734749228d674ae1d940259bbf18a808ceefa49796"
 
   url "https://d3vgf09cpna3fr.cloudfront.net/worklog/Worklog-#{version}.zip"
   name "Worklog"
